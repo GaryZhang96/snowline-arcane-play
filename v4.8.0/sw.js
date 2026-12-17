@@ -34,9 +34,22 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
  await pause(1200)
  const policy=self.registration.active?'no-cache':'default'
+ // A video preload on Pages can seed the HTTP cache with a 206 response.
+ // Cache Storage needs a complete 200 at the canonical URL for offline playback.
+ async function storeAsset(path){
+  const url=new URL(path,here)
+  if(!path.endsWith('.mp4'))return cache.add(new Request(url,{cache:policy}))
+  const full=new URL(url)
+  full.searchParams.set('full',VERSION)
+  const video=await fetch(full,{cache:'no-store'})
+  if(video.status!==200)throw Error('Incomplete offline video: '+video.status)
+  await cache.put(url.href,video)
+ }
  for(let i=0;i<FILES.length;i+=2){
   while(yieldUntil>Date.now())await pause(100)
-  await cache.addAll(FILES.slice(i,i+2).map(p=>new Request(new URL(p,here),{cache:policy})))
+  const pair=FILES.slice(i,i+2)
+  if(pair.some(p=>p.endsWith('.mp4')))await Promise.all(pair.map(storeAsset))
+  else await cache.addAll(pair.map(p=>new Request(new URL(p,here),{cache:policy})))
   await pause(24)
  }
  await self.skipWaiting()
