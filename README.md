@@ -1,8 +1,10 @@
-# 苍穹秘使 · 破界专列
+# 苍穹秘使 · 破界专列 V4.1
 
-[点击开始游戏](https://garyzhang96.github.io/snowline-arcane-play/)
+[点击开始游戏](https://garyzhang96.github.io/snowline-arcane-play/v4.1.0/)
 
 带上星锚，沿银鹰的金色羽迹穿过雪谷。击落三名控龙者，跟随红龙撞开城塞，飞抵破界号。
+
+飞行设置可切换标准、开阔和紧凑三档镜头。起跳后沿冰蓝弧线判断落点，接住金羽可蓄满星焰或延长弹射。
 
 建议使用开启硬件加速的 Chrome 或 Edge。首次游玩会加载约 61 MB 的游戏资源。
 
